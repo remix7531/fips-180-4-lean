@@ -57,9 +57,12 @@ theorem digestBitVec_extract (state : Impl.State) :
     rw [BitVec.toNat_setWidth_of_le (by simp)]
     repeat rw [List.ofFn_succ]
     rw [List.ofFn_zero]
+    -- `Nat.reduceAdd` stays out of this set: it would turn each append's
+    -- width `32 + ... + 32` into a literal, and Lean 4.35's `simp` then
+    -- no longer matches `BitVec.toNat_append` against it.
     simp (discharger := decide) only [getElem!_pos, toSpecState, Vector.getElem_map,
       toNat_flattenList_cons, toNat_flattenList_nil, BitVec.toNat_append, List.length_cons,
-      List.length_nil, Nat.reduceAdd, Nat.reduceMul, Nat.shiftLeft_or_distrib, ← Nat.shiftLeft_add,
+      List.length_nil, Nat.reduceMul, Nat.shiftLeft_or_distrib, ← Nat.shiftLeft_add,
       Nat.shiftLeft_zero, Nat.or_zero, Nat.or_assoc, Fin.val_zero, Fin.val_succ]
 
 /-! ## SHA-224 digest emission -/
@@ -95,7 +98,7 @@ theorem digestBitVec224_extract (state : Impl.State) :
     rw [List.ofFn_zero]
     simp (discharger := decide) only [getElem!_pos, toSpecState, Vector.getElem_map,
       toNat_flattenList_cons, toNat_flattenList_nil, BitVec.toNat_append, List.length_cons,
-      List.length_nil, Nat.reduceAdd, Nat.reduceMul, Nat.shiftLeft_or_distrib, ← Nat.shiftLeft_add,
+      List.length_nil, Nat.reduceMul, Nat.shiftLeft_or_distrib, ← Nat.shiftLeft_add,
       Nat.shiftLeft_zero, Nat.or_zero, Nat.or_assoc, Fin.val_zero, Fin.val_succ]
 
 end SHS.Equiv.SHA256.Digest

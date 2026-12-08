@@ -27,7 +27,7 @@ three layers:
 ## Build
 
 Use `nix develop` to enter the development shell. Outside Nix, use Elan,
-Bash, and Pandoc. The project uses Lean 4.36.0.
+Bash, and Pandoc. The project uses Lean 4.35.0.
 
 ```sh
 lake build spec impl equiv tests

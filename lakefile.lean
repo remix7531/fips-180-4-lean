@@ -8,7 +8,7 @@ package «fips-pub-180-4» where
   builtinLint := true
 
 require mdgen from git
-  "https://github.com/Seasawher/mdgen" @ "v4.36.0-rc2"
+  "https://github.com/Seasawher/mdgen" @ "v4.35.0-rc4"
 
 @[default_target]
 lean_lib spec where
